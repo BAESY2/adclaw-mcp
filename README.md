@@ -1,5 +1,7 @@
 # AdClaw
 
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-baesy2-adclaw-mcp-cfc8092f/badge.svg)](https://www.tensorblock.co/mcp/servers/github-baesy2-adclaw-mcp-cfc8092f)
+
 **Studio-grade ad creatives, campaign packs and commercial storyboards, generated inside Claude, ChatGPT and Cursor.**
 
 AdClaw is a remote MCP server (Streamable HTTP). Connect it once, describe your product in chat, and get real, hosted product shots and ad visuals back as permanent image URLs. Prepaid credits, no subscription.
