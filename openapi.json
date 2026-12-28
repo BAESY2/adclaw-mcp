@@ -1,0 +1,299 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "AdClaw",
+    "version": "1.0.0",
+    "description": "Generate studio product shots, ad banners, campaign packs and commercial storyboards. Prepaid credits. Always render returned image_url values as images for the user."
+  },
+  "servers": [
+    {
+      "url": "https://adclaw-mcp.sbae36175.workers.dev"
+    }
+  ],
+  "components": {
+    "securitySchemes": {
+      "bearerAuth": {
+        "type": "http",
+        "scheme": "bearer",
+        "bearerFormat": "sk_live_..."
+      }
+    },
+    "schemas": {}
+  },
+  "security": [
+    {
+      "bearerAuth": []
+    }
+  ],
+  "paths": {
+    "/api/v1/creative": {
+      "post": {
+        "operationId": "generateAdCreative",
+        "summary": "Generate one ad creative / product shot (2 credits)",
+        "x-openai-isConsequential": false,
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "product": {
+                    "type": "string",
+                    "description": "What to show, concretely. e.g. 'a matte black 250ml cold brew coffee can with condensation droplets'"
+                  },
+                  "style": {
+                    "type": "string",
+                    "enum": [
+                      "studio",
+                      "editorial",
+                      "lifestyle",
+                      "flatlay",
+                      "bold",
+                      "cinematic"
+                    ],
+                    "default": "studio",
+                    "description": "Art direction preset"
+                  },
+                  "format": {
+                    "type": "string",
+                    "enum": [
+                      "square",
+                      "portrait",
+                      "landscape",
+                      "story"
+                    ],
+                    "default": "square",
+                    "description": "square 1:1, portrait 4:5, landscape 16:9 banner, story 9:16"
+                  },
+                  "scene": {
+                    "type": "string",
+                    "description": "Optional setting / props / mood, e.g. 'on wet black stone, morning light'"
+                  },
+                  "brand_colors": {
+                    "type": "string",
+                    "description": "Optional palette, e.g. 'cream, forest green'"
+                  },
+                  "headline": {
+                    "type": "string",
+                    "description": "Optional short headline to typeset into the image (max ~6 words). Omit for a clean, text-free shot."
+                  },
+                  "seed": {
+                    "type": "integer",
+                    "description": "Optional seed for reproducibility"
+                  }
+                },
+                "required": [
+                  "product"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Generated image",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "image_url": {
+                      "type": "string"
+                    },
+                    "width": {
+                      "type": "integer"
+                    },
+                    "height": {
+                      "type": "integer"
+                    },
+                    "prompt_used": {
+                      "type": "string"
+                    },
+                    "credits_remaining": {
+                      "type": "integer"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/pack": {
+      "post": {
+        "operationId": "generateAdPack",
+        "summary": "Generate a 3-placement campaign pack with copy (5 credits)",
+        "x-openai-isConsequential": false,
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "product": {
+                    "type": "string",
+                    "description": "Product description (what it is, what it looks like)"
+                  },
+                  "audience": {
+                    "type": "string",
+                    "description": "Who it is for, e.g. 'busy remote workers 25-40'"
+                  },
+                  "offer": {
+                    "type": "string",
+                    "description": "Optional offer / key benefit, e.g. '20% off first order'"
+                  },
+                  "brand_colors": {
+                    "type": "string"
+                  },
+                  "language": {
+                    "type": "string",
+                    "description": "Copy language, default English (e.g. 'Korean', 'Japanese')"
+                  }
+                },
+                "required": [
+                  "product"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Campaign pack",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/storyboard": {
+      "post": {
+        "operationId": "generateStoryboard",
+        "summary": "Write a 15s/30s shot-by-shot commercial storyboard (1 credit)",
+        "x-openai-isConsequential": false,
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "product": {
+                    "type": "string"
+                  },
+                  "duration": {
+                    "type": "integer",
+                    "enum": [
+                      15,
+                      30
+                    ],
+                    "default": 15
+                  },
+                  "platform": {
+                    "type": "string",
+                    "description": "e.g. 'TikTok', 'Instagram Reels', 'YouTube pre-roll', 'TV'",
+                    "default": "Instagram Reels"
+                  },
+                  "tone": {
+                    "type": "string",
+                    "description": "e.g. 'calm premium', 'energetic', 'funny'"
+                  },
+                  "language": {
+                    "type": "string",
+                    "description": "Voiceover language, default English"
+                  }
+                },
+                "required": [
+                  "product"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Storyboard",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/credits": {
+      "get": {
+        "operationId": "checkCredits",
+        "summary": "Remaining credits and recent images (free)",
+        "responses": {
+          "200": {
+            "description": "Balance",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

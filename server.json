@@ -1,0 +1,26 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.BAESY2/adclaw-mcp",
+  "title": "AdClaw",
+  "description": "Studio product shots, ad banners, campaign packs and storyboards inside Claude, ChatGPT and Cursor.",
+  "version": "1.0.0",
+  "websiteUrl": "https://adclaw-mcp.sbae36175.workers.dev",
+  "repository": {
+    "url": "https://github.com/BAESY2/adclaw-mcp",
+    "source": "github"
+  },
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://adclaw-mcp.sbae36175.workers.dev/mcp",
+      "headers": [
+        {
+          "name": "Authorization",
+          "description": "Bearer sk_live_... Free key (10 credits): https://adclaw-mcp.sbae36175.workers.dev/#start or POST /api/keys. Or pass ?key=sk_live_...",
+          "isRequired": true,
+          "isSecret": true
+        }
+      ]
+    }
+  ]
+}
